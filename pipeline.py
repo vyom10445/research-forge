@@ -23,7 +23,7 @@ def run_research_pipeline(topic : str)-> dict:
     print("step 2 - reader agent is scraping top resources")
 
     reader_agent = build_reader_agent()
-    reader_agent.invoke(
+    reader_result = reader_agent.invoke(
         {
             "messages" : [("user",
             f"Based on the following search results about '{topic}', "
@@ -31,3 +31,42 @@ def run_research_pipeline(topic : str)-> dict:
             f"Search Results:\n{state['search_results'][:800]}")]
         }
     )
+
+    state["scraped_content"] = reader_result["messgaes"][-1].content
+
+    print("\nscraped content: \n", state['scraped_content'])
+
+
+    #step 3 - writer chain 
+
+    print("step 3 - Writer is drafting the report ...")
+
+    research_combined = (
+        f"SEARCH RESULTS : \n {state['search_results']} \n\n"
+        f"DETAILED SCRAPED CONTENT : \n {state['scraped_content']}"
+    )
+
+
+    state["report"] = writer_chain.invoke(
+        {
+            "topic" : topic,
+            "research" : research_combined
+        }
+    )
+
+    print("\n Final Report\n",state['report'])
+
+
+    #step 4 - critic report
+
+    print("step 4 - critic is reviewing the report ")
+
+
+    state["feedback"] = critic_chain.invoke({
+        "report":state['report']
+    })
+
+    print("\n critic report \n", state['feedback'])
+
+    return state
+
