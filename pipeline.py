@@ -32,7 +32,7 @@ def run_research_pipeline(topic : str)-> dict:
         }
     )
 
-    state["scraped_content"] = reader_result["messgaes"][-1].content
+    state["scraped_content"] = reader_result["messages"][-1].content
 
     print("\nscraped content: \n", state['scraped_content'])
 
@@ -70,3 +70,8 @@ def run_research_pipeline(topic : str)-> dict:
 
     return state
 
+
+
+if __name__ == "__main__":
+    topic = input("\n Enter a research topic : ")
+    run_research_pipeline(topic)
