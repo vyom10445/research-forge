@@ -2,6 +2,8 @@
 
 A multi-agent research pipeline that turns a single topic into a structured, sourced, and critiqued report. Four specialized LangChain agents run in sequence - one searches the web, one reads the best source in depth, one writes the report, and one reviews it - available both as a command-line tool and a Streamlit interface.
 
+**Live app:** [research-forge-ai.streamlit.app](https://research-forge-ai.streamlit.app/)
+
 ## Overview
 
 Give ResearchForge a topic and it will:
@@ -71,6 +73,10 @@ research-forge/
 ```
 
 ## Getting started
+
+Want to try it without setting anything up? Use the hosted version: [research-forge-ai.streamlit.app](https://research-forge-ai.streamlit.app/)
+
+To run it locally instead:
 
 ### 1. Clone the repo
 
